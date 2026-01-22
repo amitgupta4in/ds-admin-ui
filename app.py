@@ -501,13 +501,14 @@ def all_domains_page():
     all_cols_map = {
         "domain_link": "Domain",
         "industry": "Industry",
+        "template": "Template",
         "phone": "Phone",
         "gtm_id": "GTM ID",
         "email": "Email",
         "company_name": "Company",
         "template_style": "Style",
     }
-    default_cols = ["domain_link", "industry", "phone", "gtm_id"]
+    default_cols = ["domain_link", "industry", "template", "phone", "gtm_id"]
 
     with st.container():
         col1, col2, col3, col4, col5 = st.columns([3, 2, 1, 1, 0.5])
@@ -596,6 +597,7 @@ def all_domains_page():
     string_cols = [
         "domain",
         "industry",
+        "template",
         "phone",
         "gtm_id",
         "email",
@@ -621,6 +623,9 @@ def all_domains_page():
                 disabled=True,
             ),
             "industry": st.column_config.TextColumn("Industry", width="medium"),
+            "template": st.column_config.TextColumn(
+                "Template", width="small", disabled=True
+            ),
             "phone": st.column_config.TextColumn("Phone", width="small"),
             "gtm_id": st.column_config.TextColumn("GTM ID", width="small"),
             "email": st.column_config.TextColumn("Email", width="medium"),
@@ -762,6 +767,7 @@ def search_page():
         string_cols = [
             "domain",
             "industry",
+            "template",
             "phone",
             "gtm_id",
             "email",
@@ -774,6 +780,7 @@ def search_page():
         display_cols = [
             "domain",
             "industry",
+            "template",
             "phone",
             "gtm_id",
             "email",
@@ -786,6 +793,7 @@ def search_page():
             column_config={
                 "domain": st.column_config.TextColumn("Domain", disabled=True),
                 "industry": st.column_config.TextColumn("Industry"),
+                "template": st.column_config.TextColumn("Template", disabled=True),
                 "phone": st.column_config.TextColumn("Phone"),
                 "gtm_id": st.column_config.TextColumn("GTM ID"),
                 "email": st.column_config.TextColumn("Email"),
@@ -1019,7 +1027,7 @@ def add_update_page():
         col1, col2 = st.columns([3, 1])
         with col1:
             st.code(
-                "domain,industry,phone,gtm_id,template_style,email,company_name",
+                "domain,industry,template,phone,gtm_id,template_style,email,company_name",
                 language=None,
             )
         with col2:
@@ -1077,6 +1085,8 @@ def add_update_page():
                             data = {
                                 "domain": domain,
                                 "industry": industry,
+                                "template": str(row.get("template", "")).strip()
+                                or "template1",
                                 "company_name": str(row.get("company_name", "")).strip()
                                 or domain.split(".")[0].replace("-", " ").title(),
                                 "phone": str(row.get("phone", "")).strip() or "",
